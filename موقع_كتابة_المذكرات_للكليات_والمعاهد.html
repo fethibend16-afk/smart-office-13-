@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>خدمة كتابة المذكرات للأعـمـاد والجامعات</title>
+  <meta name="description" content="استقبال طلبات كتابة المذكرات لطلاب الجامعات والمعاهد — رسمي، آمن، وبحسب متطلبات المؤسسة التعليمية.">
+  <style>
+    :root{--accent:#0b5ed7;--bg:#f8fafc}
+    *{box-sizing:border-box;font-family: "Noto Kufi Arabic", Tahoma, Arial, sans-serif}
+    body{margin:0;background:var(--bg);color:#111}
+    header{background:#fff;border-bottom:1px solid #e6e9ee;padding:18px}
+    .container{max-width:980px;margin:22px auto;padding:0 16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand h1{margin:0;font-size:20px}
+    .hero{background:#fff;border-radius:10px;padding:20px;margin-top:18px;box-shadow:0 6px 18px rgba(12,18,30,0.04)}
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:18px}
+    form{display:flex;flex-direction:column;gap:12px}
+    label{font-size:14px}
+    input,textarea,select{padding:10px;border:1px solid #d8dde6;border-radius:8px;font-size:14px}
+    button{background:var(--accent);color:#fff;border:none;padding:12px;border-radius:8px;font-size:15px;cursor:pointer}
+    .side{background:#fff;padding:16px;border-radius:10px;border:1px solid #eee}
+    .note{font-size:13px;color:#555}
+    footer{margin:28px 0;text-align:center;color:#666;font-size:13px}
+    .field-row{display:flex;gap:10px}
+    .field-row > *{flex:1}
+    .small{font-size:13px;color:#666}
+    .policy{font-size:13px;line-height:1.5}
+    @media (max-width:880px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container brand">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24' fill='none'><rect rx='4' width='24' height='24' fill='%230b5ed7'/><path d='M7 9h10v2H7zM7 13h6v2H7z' fill='white'/></svg>" alt="logo">
+      <div>
+        <h1>خدمة كتابة المذكرات — للجامعات والمعاهد فقط</h1>
+        <div class="small">رسمي، مُراعي لمعايير الجامعة، وبضمان السرية الأكاديمية</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero grid">
+      <div>
+        <h2>اطلب الآن — سنكتب مذكرتك حسب متطلبات جامعتك أو معهدك</h2>
+        <p class="note">املأ النموذج أدناه بدقة. هذا الموقع مخصّص حصراً لطلبات كتابة المذكرات (لا تقبل أية خدمات أخرى).</p>
+        <p class="small" style="margin-top:6px;font-weight:600;color:#1a1a1a">ملاحظة: خدمة كتابة المذكرات فقط — متوفرة أيضاً خدمة الطباعة عند الطلب.</p>
+
+        <form id="orderForm" action="https://formspree.io/f/xandoeqe" method="POST">
+          <label>الاسم الكامل
+            <input name="name" required placeholder="اسمك الكامل">
+          </label>
+
+          <div class="field-row">
+            <label>الجامعة / المعهد
+              <input name="institution" required placeholder="اسم المؤسسة التعليمية">
+            </label>
+            <label>البريد الإلكتروني (طالب/طالبة)
+              <input name="email" type="email" required placeholder="example@mail.com">
+            </label>
+          </div>
+
+          <label>بريد الزبون (إن وُجد)
+            <input name="customer_email" type="email" placeholder="بريد الزبون إن كان مختلفاً">
+          </label>
+
+          <label>الكلية / القسم
+            <input name="department" placeholder="مثال: هندسة مدنية">
+          </label>
+
+          <label>عنوان المذكرة
+            <input name="title" required placeholder="عنوان الموضوع أو المقترح">
+          </label>
+
+          <label>وصف مختصر للموضوع ومتطلبات الجامعة (ضع نقاط المقياس، نظام الاقتباس، إلخ)
+            <textarea name="description" rows="6" placeholder="اكتب تفاصيل متطلبات المشرف أو دليل الجامعة..."></textarea>
+          </label>
+
+          <div class="field-row">
+            <label>عدد الصفحات المتوقّع
+              <input id="pagesInput" name="pages" type="number" min="1" placeholder="مثال: 60">
+            </label>
+            <label>الموعد النهائي (تاريخ)
+              <input name="deadline" type="date">
+            </label>
+          </div>
+
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <div class="small" style="font-weight:600">سعر الورقة الواحدة: 80 دينار</div>
+            <input type="hidden" name="price_per_page" value="80">
+            <input type="hidden" name="total_price" id="totalPriceHidden" value="">
+            <div class="small">تقدير مبدئي للسعر: <span id="estimate">—</span> دينار</div>
+          </div>
+
+          <label>تحميل ملفات متعلقة (كالمراجع، تعليمات المشرف)
+            <input name="attachments" type="file" multiple>
+          </label>
+
+          <label>تأكيد الشروط
+            <div class="small">أوافق أن الطلب مخصّص للكتابة الأكاديمية، ولن يُستخدم لأغراض غش. كما أقر بأن المعلومات دقيقة.</div>
+            <input type="checkbox" name="agree" required> أوافق
+          </label>
+
+          <button type="submit">إرسال الطلب لتقييم السعر والمدة</button>
+        </form>
+      </div>
+
+      <aside class="side">
+        <h3>معلومات التواصل</h3>
+        <p class="small"><strong>البريد (المالك):</strong> fethi.bend16@gmail.com</p>
+        <p class="small"><strong>الهاتف/واتساب (المالك):</strong> <a href="https://wa.me/213781317625" target="_blank">+213 781 317 625</a></p>
+        <p class="small"><strong>ملاحظة عن بريد الزبون:</strong> يوجد حقل مخصص في النموذج لاستلام بريد الزبون.</p>
+
+        <hr>
+        <h4>قواعد الخدمة</h4>
+        <ul class="small">
+          <li>الخدمة مخصصة فقط لكتابة المذكرات للجامعات والمعاهد — لا نقدم خدمات أخرى.</li>
+          <li>خدمة الطباعة متاحة عند الطلب.</li>
+          <li>السرية التامة: لا نشارك أي بيانات خارج فريق العمل.</li>
+          <li>العميل مسؤول عن مدى توافق المذكرة مع متطلبات الجامعة.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <footer>
+      © جميع الحقوق محفوظة — خدمة كتابة المذكرات للجامعات والمعاهد
+    </footer>
+  </main>
+
+  <script>
+    (function(){
+      const pagesInput = document.getElementById('pagesInput');
+      const estimateEl = document.getElementById('estimate');
+      const totalHidden = document.getElementById('totalPriceHidden');
+      const pricePerPage = 80;
+
+      function updateEstimate(){
+        const pages = parseInt(pagesInput.value) || 0;
+        const total = pages * pricePerPage;
+        estimateEl.textContent = pages > 0 ? total.toLocaleString() : '—';
+        totalHidden.value = total;
+      }
+
+      if(pagesInput){
+        pagesInput.addEventListener('input', updateEstimate);
+        updateEstimate();
+      }
+    })();
+  </script>
+</body>
+</html>
